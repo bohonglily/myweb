@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <title>MSC Bellissima 聖誕航次｜每日秀與派對</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c1019;
+      --surface: #171d2a;
+      --surface-2: #202737;
+      --text: #f6f3ed;
+      --muted: #c0c4cf;
+      --gold: #e8c783;
+      --line: rgba(255, 255, 255, .12);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    a { color: inherit; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 64px 20px 42px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(213, 168, 95, .22), transparent 31%),
+        radial-gradient(circle at 10% 90%, rgba(90, 101, 160, .22), transparent 35%),
+        linear-gradient(145deg, #202434, #111522 65%, #211a25);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -100px;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(232, 199, 131, .16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 36px rgba(232, 199, 131, .03), 0 0 0 72px rgba(232, 199, 131, .025);
+      pointer-events: none;
+    }
+    .wrap { width: min(100% - 40px, 1100px); margin-inline: auto; }
+    .hero .wrap { width: min(100%, 1100px); position: relative; z-index: 1; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(2.2rem, 8vw, 4.6rem); line-height: 1.12; letter-spacing: -.035em; }
+    h1 span { display: block; margin-top: 10px; font-size: .52em; letter-spacing: .02em; }
+    .hero-copy { max-width: 600px; margin: 20px 0 0; color: #e0dde1; }
+    .date-range { display: inline-block; margin-top: 24px; padding: 7px 13px; border: 1px solid rgba(232, 199, 131, .38); border-radius: 999px; color: var(--gold); font-size: .9rem; font-weight: 700; }
+    nav { position: sticky; top: 0; z-index: 5; background: rgba(12, 16, 25, .95); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .nav-inner { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; scrollbar-width: thin; }
+    .nav-inner a { flex: 0 0 auto; padding: 7px 12px; border-radius: 999px; color: #e6e3df; text-decoration: none; font-size: .88rem; font-weight: 700; }
+    .nav-inner a:hover, .nav-inner a:focus-visible { background: var(--surface-2); color: var(--gold); }
+    main { padding-bottom: 60px; }
+    section { scroll-margin-top: 74px; }
+    .day { padding-top: 54px; }
+    .day-head { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 20px; border-bottom: 1px solid var(--line); padding-bottom: 15px; }
+    .day-label { margin: 0 0 4px; color: var(--gold); font-size: .8rem; letter-spacing: .12em; font-weight: 700; }
+    h2 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.35rem); line-height: 1.2; }
+    .theme { color: var(--muted); font-size: .9rem; text-align: right; }
+    .cards { display: grid; gap: 16px; }
+    .card { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .card img, .placeholder { display: block; width: 100%; aspect-ratio: 750 / 420; object-fit: cover; background: #28243a; }
+    .placeholder { display: flex; align-items: end; padding: 24px; background: radial-gradient(circle at 75% 20%, rgba(235, 194, 125, .3), transparent 28%), linear-gradient(135deg, #26304c, #36253d 55%, #171b2a); }
+    .placeholder strong { max-width: 440px; color: #fff6df; font-size: clamp(2rem, 9vw, 3.8rem); line-height: 1; letter-spacing: -.04em; }
+    .placeholder.simple { min-height: 145px; aspect-ratio: 750 / 300; background: linear-gradient(135deg, #28324b, #3b2a3c); }
+    .placeholder.simple strong { font-size: clamp(1.5rem, 6vw, 2.5rem); }
+    .card-body { padding: 20px; }
+    .type { margin: 0 0 5px; color: var(--gold); font-size: .78rem; font-weight: 700; letter-spacing: .08em; }
+    h3 { margin: 0 0 16px; font-size: 1.35rem; line-height: 1.35; }
+    .details { display: grid; gap: 8px; margin: 0; }
+    .details div { display: grid; grid-template-columns: 3.2em 1fr; gap: 8px; }
+    dt { color: var(--muted); font-size: .88rem; }
+    dd { margin: 0; font-weight: 600; }
+    .description { margin: 16px 0 0; color: #e0e0e5; }
+    .callout { margin: 14px 0 0; padding: 10px 13px; border-left: 3px solid var(--gold); background: rgba(232, 199, 131, .08); color: #f4e4c0; border-radius: 0 8px 8px 0; }
+    .overview, .notes { margin-top: 64px; }
+    .section-intro { color: var(--muted); margin: 10px 0 20px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    table { width: 100%; min-width: 680px; border-collapse: collapse; text-align: left; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--gold); background: var(--surface-2); font-size: .85rem; }
+    td { font-size: .91rem; }
+    tr:last-child td { border-bottom: 0; }
+    .notes-box { margin-top: 20px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .notes-box ul { padding-left: 1.3em; margin: 0; }
+    .notes-box li + li { margin-top: 12px; }
+    .source { color: var(--muted); font-size: .9rem; margin: 20px 0 0; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 35px; color: var(--muted); font-size: .85rem; }
+    @media (min-width: 700px) {
+      .hero { padding: 95px 0 66px; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card-body { padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">MSC Bellissima · Christmas Cruise</p>
+      <h1>聖誕航次<span>每日秀與派對指南</span></h1>
+      <p class="hero-copy">四天的劇場大秀、Carousel 表演與派對，一起挑選想看的精彩時刻。</p>
+      <div class="date-range">2026.12.24 — 12.27</div>
+    </div>
+  </header>
+
+  <nav aria-label="日期導覽">
+    <div class="wrap nav-inner">
+      <a href="#day24">12/24 四</a>
+      <a href="#day25">12/25 五</a>
+      <a href="#day26">12/26 六</a>
+      <a href="#day27">12/27 日</a>
+      <a href="#overview">每日總覽</a>
+      <a href="#notes">注意事項</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="day" id="day24">
+      <div class="day-head">
+        <div><p class="day-label">THURSDAY</p><h2>12 月 24 日（四）</h2></div>
+        <div class="theme">Casual Night</div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="placeholder" role="img" aria-label="The Traveller 漸層標題圖"><strong>The<br>Traveller</strong></div>
+          <div class="card-body">
+            <p class="type">劇場大秀</p><h3>《The Traveller》</h3>
+            <dl class="details">
+              <div><dt>日期</dt><dd>12/24（四）</dd></div>
+              <div><dt>場次</dt><dd>18:30、20:00、21:30</dd></div>
+              <div><dt>時長</dt><dd>約 40 分鐘</dd></div>
+              <div><dt>地點</dt><dd>London Theatre（Deck 6）</dd></div>
+              <div><dt>費用</dt><dd>免費，需預約場次</dd></div>
+            </dl>
+            <p class="description">新排歌舞綜藝秀，官方未公布劇情簡介，第一晚先看它摸清劇場動線。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://msc4me-content.msccruises.com/sparkgo/uploads/event-images/carouselbe_Gk5BMr.jpg" alt="Sweet 演出畫面" loading="lazy">
+          <div class="card-body">
+            <p class="type">CAROUSEL 大秀</p><h3>《Sweet》</h3>
+            <dl class="details">
+              <div><dt>日期</dt><dd>12/24（四）</dd></div>
+              <div><dt>場次</dt><dd>18:30、20:30</dd></div>
+              <div><dt>時長</dt><dd>約 40 分鐘</dd></div>
+              <div><dt>地點</dt><dd>Carousel Lounge（Deck 7）</dd></div>
+              <div><dt>費用</dt><dd>付費，含一杯特調，約 US$18／人</dd></div>
+            </dl>
+            <p class="description">糖果世界主題家庭音樂秀，經典歌曲改編串連，色彩繽紛偏可愛風。</p>
+            <p class="callout">19:45 在 Promenade 有 Sweet 遊行。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="placeholder simple" role="img" aria-label="Space Party 漸層標題圖"><strong>Space Party</strong></div>
+          <div class="card-body">
+            <p class="type">派對</p><h3>太空派對 Space Party</h3>
+            <dl class="details">
+              <div><dt>日期</dt><dd>12/24（四）</dd></div>
+              <div><dt>時間</dt><dd>22:15</dd></div>
+              <div><dt>時長</dt><dd>約 45–60 分鐘，以船上公告為準</dd></div>
+              <div><dt>地點</dt><dd>Promenade（Deck 6）</dd></div>
+              <div><dt>費用</dt><dd>免費</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="day" id="day25">
+      <div class="day-head">
+        <div><p class="day-label">FRIDAY</p><h2>12 月 25 日（五）</h2></div>
+        <div class="theme">Tropical Night</div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="https://msc4me-content.msccruises.com/sparkgo/uploads/event-images/carouselbe_P31JnP.jpg" alt="Myüt 演出畫面" loading="lazy">
+          <div class="card-body">
+            <p class="type">CAROUSEL 大秀</p><h3>《Myüt》</h3>
+            <dl class="details">
+              <div><dt>日期</dt><dd>12/25（五）</dd></div>
+              <div><dt>場次</dt><dd>18:00、20:00</dd></div>
+              <div><dt>時長</dt><dd>約 40 分鐘</dd></div>
+              <div><dt>地點</dt><dd>Carousel Lounge（Deck 7）</dd></div>
+              <div><dt>費用</dt><dd>付費，含一杯特調</dd></div>
+            </dl>
+            <p class="description">主角 Myüt 失去聲音、踏上尋找自己聲音的奇幻旅程，滿滿特技、空中表演與舞蹈，Bellissima 獨有。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://msc4me-content.msccruises.com/sparkgo/uploads/event-images/belivefrombemgmobile750x576_LM7rpF.jpg" alt="Live From MSC Bellissima 演出畫面" loading="lazy">
+          <div class="card-body">
+            <p class="type">劇場大秀</p><h3>《Live From MSC Bellissima》</h3>
+            <dl class="details">
+              <div><dt>日期</dt><dd>12/25（五）</dd></div>
+              <div><dt>場次</dt><dd>18:30、20:00、21:30</dd></div>
+              <div><dt>時長</dt><dd>約 40 分鐘</dd></div>
+              <div><dt>地點</dt><dd>London Theatre（Deck 6）</dd></div>
+              <div><dt>費用</dt><dd>免費，需預約</dd></div>
+            </dl>
+            <p class="description">全船表演者總動員綜藝之夜，歌手、舞者、特技輪番上陣，過去航次有日語歌與 We Are the World 大合唱收尾。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://msc4me-content.msccruises.com/sparkgo/uploads/event-images/belittleitalymobilejkeniw_7Q6rrv.jpg" alt="MSC 小義大利活動畫面" loading="lazy">
+          <div class="card-body">
+            <p class="type">派對</p><h3>MSC 小義大利＋義大利派對</h3>
+            <dl class="details">
+              <div><dt>日期</dt><dd>12/25（五）</dd></div>
+              <div><dt>時間</dt><dd>22:15</dd></div>
+              <div><dt>時長</dt><dd>未提供</dd></div>
+              <div><dt>地點</dt><dd>Promenade（Deck 6）</dd></div>
+              <div><dt>費用</dt><dd>免費</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="day" id="day26">
+      <div class="day-head">
+        <div><p class="day-label">SATURDAY</p><h2>12 月 26 日（六）</h2></div>
+        <div class="theme">Casual Night</div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="https://msc4me-content.msccruises.com/sparkgo/uploads/event-images/sailaway-party-mobile_d00xBT.jpg" alt="啟航派對活動畫面" loading="lazy">
+          <div class="card-body">
+            <p class="type">派對</p><h3>啟航派對 Sailaway Party</h3>
+            <dl class="details">
+              <div><dt>日期</dt><dd>12/26（六）</dd></div>
+              <div><dt>時間</dt><dd>16:30</dd></div>
+              <div><dt>時長</dt><dd>未提供</dd></div>
+              <div><dt>地點</dt><dd>Atmosphere Pool（Deck 15）</dd></div>
+              <div><dt>費用</dt><dd>免費</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://msc4me-content.msccruises.com/sparkgo/uploads/event-images/beclubdiscomobile_FsC1Pn.jpg" alt="Club Disco 演出畫面" loading="lazy">
+          <div class="card-body">
+            <p class="type">劇場大秀</p><h3>《Club Disco》</h3>
+            <dl class="details">
+              <div><dt>日期</dt><dd>12/26（六）</dd></div>
+              <div><dt>場次</dt><dd>18:30、20:00、21:30</dd></div>
+              <div><dt>時長</dt><dd>約 40 分鐘</dd></div>
+              <div><dt>地點</dt><dd>London Theatre（Deck 6）</dd></div>
+              <div><dt>費用</dt><dd>免費，需預約</dd></div>
+            </dl>
+            <p class="description">70、80 年代迪斯可金曲串燒，Earth Wind &amp; Fire、Bee Gees、ABBA，結尾 September。</p>
+            <p class="callout">這天沒有 Carousel 秀。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="placeholder simple" role="img" aria-label="聖誕樹點燈儀式漸層標題圖"><strong>聖誕樹<br>點燈儀式</strong></div>
+          <div class="card-body">
+            <p class="type">儀式</p><h3>聖誕樹點燈儀式</h3>
+            <dl class="details">
+              <div><dt>日期</dt><dd>12/26（六）</dd></div>
+              <div><dt>時間</dt><dd>20:45</dd></div>
+              <div><dt>時長</dt><dd>未提供</dd></div>
+              <div><dt>地點</dt><dd>Reception Area（Deck 5）</dd></div>
+              <div><dt>費用</dt><dd>免費</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="card">
+          <div class="placeholder simple" role="img" aria-label="Sunshine Party 漸層標題圖"><strong>Sunshine Party</strong></div>
+          <div class="card-body">
+            <p class="type">派對</p><h3>陽光派對 Sunshine Party</h3>
+            <dl class="details">
+              <div><dt>日期</dt><dd>12/26（六）</dd></div>
+              <div><dt>時間</dt><dd>22:15</dd></div>
+              <div><dt>時長</dt><dd>未提供</dd></div>
+              <div><dt>地點</dt><dd>Promenade（Deck 6）</dd></div>
+              <div><dt>費用</dt><dd>免費</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="day" id="day27">
+      <div class="day-head">
+        <div><p class="day-label">SUNDAY</p><h2>12 月 27 日（日）</h2></div>
+        <div class="theme">White Night</div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="https://msc4me-content.msccruises.com/sparkgo/uploads/event-images/carouselbe_P31JnP.jpg" alt="Myüt 演出畫面" loading="lazy">
+          <div class="card-body">
+            <p class="type">CAROUSEL 大秀</p><h3>《Myüt》</h3>
+            <dl class="details">
+              <div><dt>日期</dt><dd>12/27（日）</dd></div>
+              <div><dt>場次</dt><dd>18:00、20:00</dd></div>
+              <div><dt>時長</dt><dd>約 40 分鐘</dd></div>
+              <div><dt>地點</dt><dd>Carousel Lounge（Deck 7）</dd></div>
+              <div><dt>費用</dt><dd>付費，含一杯特調</dd></div>
+            </dl>
+            <p class="description">主角 Myüt 失去聲音、踏上尋找自己聲音的奇幻旅程，滿滿特技、空中表演與舞蹈，Bellissima 獨有。</p>
+            <p class="callout">19:15 在 Promenade 有 Myüt 遊行。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://msc4me-content.msccruises.com/sparkgo/uploads/event-images/bethejourneymgmobile750x576_6FnRT6.jpg" alt="The Journey 演出畫面" loading="lazy">
+          <div class="card-body">
+            <p class="type">劇場大秀</p><h3>《The Journey》</h3>
+            <dl class="details">
+              <div><dt>日期</dt><dd>12/27（日）</dd></div>
+              <div><dt>場次</dt><dd>18:30、20:00、21:30</dd></div>
+              <div><dt>時長</dt><dd>約 40 分鐘</dd></div>
+              <div><dt>地點</dt><dd>London Theatre（Deck 6）</dd></div>
+              <div><dt>費用</dt><dd>免費，需預約</dd></div>
+            </dl>
+            <p class="description">搭火車環遊歐洲歌舞劇，法國康康舞、西班牙佛朗明哥、義大利經典歌，結尾 Time to Say Goodbye，四齣裡製作最完整。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://msc4me-content.msccruises.com/sparkgo/uploads/event-images/bewhitepartycenteredmobile_ccw5hI.jpg" alt="白色派對活動畫面" loading="lazy">
+          <div class="card-body">
+            <p class="type">派對</p><h3>白色派對 White Party</h3>
+            <dl class="details">
+              <div><dt>日期</dt><dd>12/27（日）</dd></div>
+              <div><dt>時間</dt><dd>22:15</dd></div>
+              <div><dt>時長</dt><dd>未提供</dd></div>
+              <div><dt>地點</dt><dd>Atmosphere Pool（Deck 15）</dd></div>
+              <div><dt>費用</dt><dd>免費</dd></div>
+            </dl>
+            <p class="callout">記得穿白色。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="overview" id="overview">
+      <p class="eyebrow">AT A GLANCE</p>
+      <h2>每日總覽表</h2>
+      <p class="section-intro">手機可左右滑動表格查看完整資訊。</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="每日總覽表，可左右捲動">
+        <table>
+          <thead><tr><th scope="col">日期</th><th scope="col">時間</th><th scope="col">節目</th><th scope="col">地點</th><th scope="col">費用</th></tr></thead>
+          <tbody>
+            <tr><td>12/24（四）</td><td>18:30、20:00、21:30</td><td>The Traveller</td><td>London Theatre（Deck 6）</td><td>免費，需預約</td></tr>
+            <tr><td>12/24（四）</td><td>18:30、20:30</td><td>Sweet</td><td>Carousel Lounge（Deck 7）</td><td>付費</td></tr>
+            <tr><td>12/24（四）</td><td>19:45</td><td>Sweet 遊行</td><td>Promenade</td><td>未提供</td></tr>
+            <tr><td>12/24（四）</td><td>22:15</td><td>Space Party</td><td>Promenade（Deck 6）</td><td>免費</td></tr>
+            <tr><td>12/25（五）</td><td>18:00、20:00</td><td>Myüt</td><td>Carousel Lounge（Deck 7）</td><td>付費</td></tr>
+            <tr><td>12/25（五）</td><td>18:30、20:00、21:30</td><td>Live From MSC Bellissima</td><td>London Theatre（Deck 6）</td><td>免費，需預約</td></tr>
+            <tr><td>12/25（五）</td><td>22:15</td><td>MSC 小義大利＋義大利派對</td><td>Promenade（Deck 6）</td><td>免費</td></tr>
+            <tr><td>12/26（六）</td><td>16:30</td><td>Sailaway Party</td><td>Atmosphere Pool（Deck 15）</td><td>免費</td></tr>
+            <tr><td>12/26（六）</td><td>18:30、20:00、21:30</td><td>Club Disco</td><td>London Theatre（Deck 6）</td><td>免費，需預約</td></tr>
+            <tr><td>12/26（六）</td><td>20:45</td><td>聖誕樹點燈儀式</td><td>Reception Area（Deck 5）</td><td>免費</td></tr>
+            <tr><td>12/26（六）</td><td>22:15</td><td>Sunshine Party</td><td>Promenade（Deck 6）</td><td>免費</td></tr>
+            <tr><td>12/27（日）</td><td>18:00、20:00</td><td>Myüt</td><td>Carousel Lounge（Deck 7）</td><td>付費</td></tr>
+            <tr><td>12/27（日）</td><td>18:30、20:00、21:30</td><td>The Journey</td><td>London Theatre（Deck 6）</td><td>免費，需預約</td></tr>
+            <tr><td>12/27（日）</td><td>19:15</td><td>Myüt 遊行</td><td>Promenade</td><td>未提供</td></tr>
+            <tr><td>12/27（日）</td><td>22:15</td><td>White Party</td><td>Atmosphere Pool（Deck 15）</td><td>免費</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="notes" id="notes">
+      <p class="eyebrow">GOOD TO KNOW</p>
+      <h2>注意事項</h2>
+      <div class="notes-box">
+        <ul>
+          <li>劇場秀免費，但要先在 MSC for Me app 或船上機台預約場次。熱門場次很快滿，建議前一晚約 20:00 開放時就訂；沒訂到可開演前排候補。</li>
+          <li>Carousel 秀付費含一杯特調，座位約 400 個，想看上船第一天先訂；只能選一齣推薦 Myüt。</li>
+          <li>資料來源：2026-12-21 MSC for Me app daily program。時間與節目上船後以船上公告為準。圖片來源：MSC 官方 CDN。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">MSC Bellissima · 2026 聖誕航次</div></footer>
+</body>
+</html>
